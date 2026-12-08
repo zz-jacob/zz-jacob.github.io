@@ -1,4 +1,4 @@
-/* A plain, single-column academic homepage. */
+/* A plain academic homepage with a compact section navigation. */
 html {
   color-scheme: light;
   background: #fff;
@@ -6,13 +6,46 @@ html {
 }
 
 body {
-  max-width: 760px;
+  display: grid;
+  grid-template-columns: 140px minmax(0, 760px);
+  column-gap: 60px;
+  align-items: start;
+  max-width: 960px;
   margin: 48px auto 64px;
   padding: 0 24px;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 16px;
   line-height: 1.6;
   overflow-wrap: break-word;
+}
+
+.sidebar {
+  position: sticky;
+  top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 5px;
+}
+
+.sidebar a {
+  width: fit-content;
+  text-decoration: none;
+}
+
+.sidebar a:hover {
+  text-decoration: underline;
+}
+
+main {
+  min-width: 0;
+}
+
+#about,
+#publications,
+#experience,
+#education {
+  scroll-margin-top: 24px;
 }
 
 h1 {
@@ -94,6 +127,22 @@ a:focus-visible {
   margin-bottom: 8px;
 }
 
+@media (max-width: 760px) {
+  body {
+    display: block;
+    max-width: 760px;
+  }
+
+  .sidebar {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 0;
+    margin-bottom: 32px;
+  }
+}
+
 @media (max-width: 540px) {
   body {
     margin-top: 28px;
@@ -117,9 +166,14 @@ a:focus-visible {
 
 @media print {
   body {
+    display: block;
     max-width: none;
     margin: 0;
     padding: 0;
+  }
+
+  .sidebar {
+    display: none;
   }
 
   .publication {
